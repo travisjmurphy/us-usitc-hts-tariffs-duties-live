@@ -1,0 +1,24 @@
+{
+  "actorSpecification": 1,
+  "name": "us-usitc-hts-tariffs-duties-live",
+  "title": "US USITC HTS Tariffs & Duties Live",
+  "description": "Live US Harmonized Tariff Schedule from the official USITC HTS API: keyword/HTS code search, chapter/heading tariff lookups with general, special (USMCA and other trade programs) and Column 2 duty rates, and HTS revisions. Public domain, zero PII.",
+  "version": "0.1",
+  "buildTag": "beta",
+  "usesStandbyMode": true,
+  "meta": {
+    "generatedBy": "Grok Bot"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "defaultMemoryMbytes": 256,
+  "defaultRunOptions": {
+    "build": "latest",
+    "memoryMbytes": 256,
+    "timeoutSecs": 300
+  }
+}

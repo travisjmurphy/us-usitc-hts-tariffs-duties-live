@@ -1,0 +1,310 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "product": {
+        "type": "string",
+        "description": "Human-readable label: HTS number and description, or HTS revision title"
+      },
+      "price": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Parsed general ad valorem duty percent (0 for Free; compound rates use their ad valorem component); null for purely specific rates, heading-only rows, chapter 99 references, and revisions"
+      },
+      "currency": {
+        "type": "string",
+        "description": "Unit code for price: PERCENT"
+      },
+      "store": {
+        "type": "string",
+        "description": "Canonical source store identifier (us_usitc_hts)"
+      },
+      "country": {
+        "type": "string",
+        "description": "ISO-3166 alpha-2 country code (US)"
+      },
+      "url": {
+        "type": "string",
+        "description": "USITC HTS page URL for the HTS number (https://hts.usitc.gov/?query={htsno})"
+      },
+      "timestamp": {
+        "type": "string",
+        "description": "ISO-8601 UTC retrieval timestamp"
+      },
+      "record_id": {
+        "type": "string",
+        "description": "Deterministic record key (hts-{hts_number} or hts-revision-{revision_name})"
+      },
+      "mode": {
+        "type": "string",
+        "description": "Dataset mode (hts_search, hts_tariff_lookup, hts_revisions)"
+      },
+      "hts_number": {
+        "type": "string",
+        "description": "HTS number (e.g. 0901, 0901.11.00, 0901.11.00.15)"
+      },
+      "hts_level": {
+        "type": "string",
+        "description": "HTS level: chapter, heading, subheading, tariff_line, or statistical"
+      },
+      "indent": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "HTS indentation level"
+      },
+      "description": {
+        "type": "string",
+        "description": "HTS line description as published"
+      },
+      "full_description": {
+        "type": "string",
+        "description": "Hierarchical description including ancestor headings"
+      },
+      "parent_hts_numbers": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Ancestor HTS numbers",
+        "items": {
+          "type": "string"
+        }
+      },
+      "is_grouping": {
+        "type": "boolean",
+        "description": "True when the row is a grouping line without its own duty rate"
+      },
+      "units": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Quantity units of the HTS line",
+        "items": {
+          "type": "string"
+        }
+      },
+      "general_rate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "General (Column 1) duty rate as published"
+      },
+      "general_rate_kind": {
+        "type": "string",
+        "description": "Parsed general rate kind: free, ad_valorem, specific, compound, additional_to_base, reference, no_change, other, none"
+      },
+      "general_ad_valorem_pct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Parsed general ad valorem percent"
+      },
+      "general_additional_pct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Additional percent for chapter 99 'applicable subheading + X%' rates"
+      },
+      "general_specific_components": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Specific-duty components of the general rate",
+        "items": {
+          "type": "string"
+        }
+      },
+      "special_rate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Special duty rate text as published"
+      },
+      "special_programs": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Parsed special trade programs: code, name, rate, ratePct, via, reference",
+        "items": {
+          "type": "object"
+        }
+      },
+      "special_program_codes": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "Special trade program codes found on the line (e.g. S, S+, AU, KR)",
+        "items": {
+          "type": "string"
+        }
+      },
+      "column2_rate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Column 2 duty rate as published"
+      },
+      "column2_ad_valorem_pct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Parsed Column 2 ad valorem percent"
+      },
+      "quota_quantity": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Quota quantity if published"
+      },
+      "additional_duties": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Additional duties text if published"
+      },
+      "footnotes": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "HTS footnotes and endnotes",
+        "items": {
+          "type": "object"
+        }
+      },
+      "hts_revision": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Current HTS revision title (e.g. Revision 24 (2026))"
+      },
+      "revision_name": {
+        "type": "string",
+        "description": "HTS revision identifier (e.g. 2026HTSRev24)"
+      },
+      "title": {
+        "type": "string",
+        "description": "HTS revision title"
+      },
+      "status": {
+        "type": "string",
+        "description": "Revision status (current or archive)"
+      },
+      "is_current": {
+        "type": "boolean",
+        "description": "True for the current HTS revision"
+      },
+      "published_date": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Revision publication date (YYYY-MM-DD)"
+      },
+      "release_start_date": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Revision effective start date (YYYY-MM-DD)"
+      },
+      "release_end_date": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Revision effective end date (YYYY-MM-DD)"
+      },
+      "attribution": {
+        "type": "string",
+        "description": "USITC Harmonized Tariff Schedule attribution notice"
+      },
+      "license": {
+        "type": "string",
+        "description": "Data license summary (US Government Public Domain)"
+      }
+    },
+    "required": [
+      "product",
+      "price",
+      "currency",
+      "store",
+      "country",
+      "url",
+      "timestamp"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "USITC HTS Tariff Lines Overview",
+      "transformation": {
+        "fields": [
+          "hts_number",
+          "description",
+          "general_rate",
+          "price",
+          "special_rate",
+          "column2_rate",
+          "hts_revision",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "hts_number": {
+            "label": "HTS Number",
+            "format": "text"
+          },
+          "description": {
+            "label": "Description",
+            "format": "text"
+          },
+          "general_rate": {
+            "label": "General Rate",
+            "format": "text"
+          },
+          "price": {
+            "label": "General Duty %",
+            "format": "number"
+          },
+          "special_rate": {
+            "label": "Special Rate",
+            "format": "text"
+          },
+          "column2_rate": {
+            "label": "Column 2 Rate",
+            "format": "text"
+          },
+          "hts_revision": {
+            "label": "HTS Revision",
+            "format": "text"
+          },
+          "url": {
+            "label": "USITC HTS",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "title": "US USITC HTS Tariffs & Duties Live Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "HTS Dataset Mode",
+      "type": "string",
+      "description": "Select what to fetch: hts_search (keyword or HTS code search), hts_tariff_lookup (chapter/heading range export with full general/special/Column 2 duty rates and parsed trade programs), or hts_revisions (current and recent official HTSUS revisions).",
+      "enum": [
+        "hts_search",
+        "hts_tariff_lookup",
+        "hts_revisions"
+      ],
+      "default": "hts_search",
+      "editor": "select"
+    },
+    "keyword": {
+      "title": "Search Keyword or HTS Code",
+      "type": "string",
+      "description": "hts_search: keyword or HTS code to search in the USITC HTS (e.g. coffee, laptop, 8542). Default is coffee.",
+      "default": "coffee",
+      "editor": "textfield"
+    },
+    "from": {
+      "title": "Range Start HTS Code",
+      "type": "string",
+      "description": "hts_tariff_lookup: start HTS code, e.g. 0901, 8471.30. Default is 0901.",
+      "default": "0901",
+      "editor": "textfield"
+    },
+    "to": {
+      "title": "Range End HTS Code",
+      "type": "string",
+      "description": "hts_tariff_lookup: end HTS code. Leave empty to use the end of the same heading/chapter as 'from' (e.g. 0901 -> 0901.99.99).",
+      "editor": "textfield"
+    },
+    "program": {
+      "title": "Special Trade Program Filter",
+      "type": "string",
+      "description": "Optional special program code filter, e.g. S or S+ (USMCA), AU, KR, JP, IL, SG, CL. S also matches S+.",
+      "editor": "textfield"
+    },
+    "onlyRated": {
+      "title": "Only Rows With Duty Rates",
+      "type": "boolean",
+      "description": "If true, return only rows that carry a duty rate (drops heading and grouping rows).",
+      "default": false
+    },
+    "includeStatistical": {
+      "title": "Include 10-Digit Statistical Lines",
+      "type": "boolean",
+      "description": "Include 10-digit statistical suffix rows (they inherit the duty rates of their 8-digit tariff line). Default: true for hts_tariff_lookup, false for hts_search."
+    },
+    "status": {
+      "title": "Revision Status Filter",
+      "type": "string",
+      "description": "hts_revisions: filter by status: current, archive, or all. Default is all.",
+      "enum": [
+        "all",
+        "current",
+        "archive"
+      ],
+      "default": "all",
+      "editor": "select"
+    },
+    "maxItems": {
+      "title": "Maximum Rows",
+      "type": "integer",
+      "description": "Maximum number of rows to save to the dataset (1 to 50000). Default is 100.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 50000
+    },
+    "cacheTtlMs": {
+      "title": "In-Memory Cache TTL (ms)",
+      "type": "integer",
+      "description": "In-memory cache TTL in milliseconds (default 900000 = 15 minutes; set 0 to bypass cache).",
+      "default": 900000,
+      "minimum": 0,
+      "maximum": 86400000
+    },
+    "timeoutMs": {
+      "title": "Upstream Timeout (ms)",
+      "type": "integer",
+      "description": "HTTP timeout per upstream USITC HTS request in milliseconds (1000 to 60000). Default is 20000.",
+      "default": 20000,
+      "minimum": 1000,
+      "maximum": 60000
+    }
+  },
+  "additionalProperties": false
+}

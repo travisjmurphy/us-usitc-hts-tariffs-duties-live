@@ -1,0 +1,21 @@
+name = "us-usitc-hts-tariffs-duties-live"
+main = "index.ts"
+compatibility_date = "2025-02-01"
+workers_dev = true
+preview_urls = false
+
+# Base Mainnet (eip155:8453) directly — CDP facilitator default enables x402 Bazaar indexing.
+[vars]
+X402_NETWORK = "eip155:8453"
+X402_PRICE_USD = "0.004"
+X402_FACILITATOR_URL = "https://api.cdp.coinbase.com/platform/v2/x402"
+
+# REQUIRED at deploy time (fail-closed HTTP 503 if unset or invalid; never hardcode):
+#   wrangler secret put X402_PAY_TO
+#
+# RECOMMENDED for CDP Facilitator JWT auth (Ed25519 EdDSA or P-256 ES256):
+#   wrangler secret put CDP_API_KEY_ID
+#   wrangler secret put CDP_API_KEY_SECRET
+#
+# OPTIONAL for Ed25519 signed receipts (X-X402-Receipt / X-X402-Receipt-Sig, pubkey auto-served at /.well-known/x402.json):
+#   wrangler secret put X402_RECEIPT_PRIVATE_KEY

@@ -1,0 +1,19 @@
+{
+  "name": "us-usitc-hts-tariffs-duties-live",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Live U.S. Harmonized Tariff Schedule (HTSUS) data from the official keyless USITC HTS REST API: keyword/HTS code search, chapter/heading tariff lookups with general/special/Column 2 duty rates and parsed trade programs, and HTS revisions — One Engine, Three Rails (Apify Standby MCP Actor, Cloudflare Worker x402 v2, MCP).",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node --experimental-strip-types src/main.ts",
+    "test": "node --test tests/core.test.ts tests/worker.test.ts tests/actor.test.ts"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}
