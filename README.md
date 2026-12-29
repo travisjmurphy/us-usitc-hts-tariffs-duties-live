@@ -7,6 +7,12 @@ Delivered via **One Engine, Three Rails**:
 2. **Cloudflare Worker** (`x402 v2` pay-per-request on Base Mainnet USDC, `$0.004/call`)
 3. **Model Context Protocol (MCP)** (`POST /mcp` with free `tools/list` and x402-gated `tools/call`)
 
+## Hosted API
+
+**[Live endpoint](https://us-usitc-hts-tariffs-duties-live.loudtzu.workers.dev/)** · [OpenAPI](https://us-usitc-hts-tariffs-duties-live.loudtzu.workers.dev/openapi.json) · [x402 discovery](https://us-usitc-hts-tariffs-duties-live.loudtzu.workers.dev/.well-known/x402.json) · [MCP discovery](https://us-usitc-hts-tariffs-duties-live.loudtzu.workers.dev/.well-known/mcp.json)
+
+All three REST methods (GET/POST) advertise Base USDC x402 v2 exact payments of $0.004. Public health, discovery, MCP tools/list and six unsigned payment challenges were verified on December 29, 2026 UTC. The hosted deployment uses anonymous PayAI; the repository's local/deployment configuration may differ. Paid production settlement has not yet been independently verified. This statement refers to the hosted Worker, not a newly published Apify Actor.
+
 ## Covered Datasets
 
 | Mode / Route | USITC endpoint | What you get |
